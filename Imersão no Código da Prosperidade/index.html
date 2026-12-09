@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imersão no Código da Prosperidade — 4, 5 e 6 de janeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EFE9;--paper:#fff;--ink:#141412;--muted:#66665e;--gold:#E2B23C;--gold-d:#8a6208;--green:#1f8a48;--green-d:#176e39;--line:#ddd8cc;--dark:#14130f}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+/* Sobrescreve o fundo azul do tema do Blogger */
+html,body,.body-container,.main-container,.content-container,.main-inner{background:#F2EFE9!important;background-image:none!important}
+.post-body{max-width:none!important;padding:0!important}
+#imersao{font-family:'Sora',sans-serif;background:#F2EFE9;color:#141412;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:76px 0}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--green);color:#fff;font-weight:800;font-size:16px;padding:17px 24px;border-radius:12px;border:none;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:0 8px 22px rgba(31,138,72,.28);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--green-d)}
+.btn:focus-visible,.faq-q:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cta2{max-width:420px;margin:40px auto 0}
+.head{text-align:center;max-width:680px;margin:0 auto 44px}
+.head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15}
+.head h2 mark,.split h2 mark{background:linear-gradient(transparent 60%,var(--gold) 60%);color:inherit;padding:0 3px}
+.head p{color:var(--muted);margin-top:10px}
+/* HERO */
+.hero{padding:40px 0 72px}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:start}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:100px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:bp 1.6s infinite}
+@keyframes bp{50%{opacity:.3}}
+.hero h1{font-size:clamp(34px,4.8vw,56px);line-height:1.1;margin:22px 0 18px;font-weight:700}
+.hero h1 mark{background:var(--gold);color:var(--ink);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:17px;color:var(--muted);max-width:50ch;margin-bottom:22px}.lead b{color:var(--ink)}
+.checks{list-style:none;margin-bottom:26px}
+.checks li{display:flex;gap:12px;align-items:center;font-weight:700;margin:10px 0}
+.checks span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--dark);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px}
+.au{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+.ph{flex:none;width:56px;height:56px;border-radius:50%;border:3px solid var(--gold);background:#ddd url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR246XtvYBbEuNHT4strolcW3Tc7_d1D_DDnerPLnzNzkhV85BFdYyPzGD-U7AK4NIZjH0T3HNArbUvo6875HW7FbM5HfY1fuvdv44S0u7Xm-QvpJCk001HsW2gXgTYfKDbyLgw1AArrX-5xFHZOmBlJqhcP1eJiJ1woaqHfa9vyg8mVQXNyrBlwCTyug/s320/1001576321.png') center top/cover}
+.au b{display:block}.au small{color:var(--muted);font-size:13px}
+/* CARD */
+.signup{background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(40,30,10,.16)}
+.cd-top{background:linear-gradient(160deg,#242218,var(--dark));color:#fff;text-align:center;padding:24px 20px 22px}
+.cd-top small{font-size:13px;color:#b9b6a8}
+.cd-top p{font-size:21px;font-weight:700;margin:4px 0 16px;font-family:'Playfair Display',serif}.cd-top p i{color:var(--gold)}
+.cd{display:flex;gap:10px;justify-content:center}
+.cd div{background:#2b291f;border-radius:14px;width:70px;padding:10px 0}
+.cd b{display:block;font-size:30px;font-weight:800;line-height:1.1}.cd span{font-size:11px;color:#b9b6a8}
+.nights{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.nights div{text-align:center;padding:12px 4px;border-right:1px solid var(--line);font-size:12px;color:var(--muted)}
+.nights div:last-child{border:none}.nights b{display:block;font-family:'Playfair Display',serif;font-size:22px;color:var(--ink)}
+.form-wrap{padding:24px 26px 26px}
+.form-wrap h3{font-size:21px;margin-bottom:14px}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.field input{width:100%;background:#fff;border:1px solid #cfcabd;color:var(--ink);padding:14px 15px;border-radius:10px;font:inherit;font-size:15px}
+.field input:focus{border-color:var(--gold)}
+.warn{margin-top:14px;background:#FBE3DC;color:#9b1c1c;border-radius:10px;padding:12px 14px;font-size:13.5px;font-weight:700;text-align:center}
+.micro{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+#confirmacao{display:none;text-align:center;padding:30px 26px}
+#confirmacao .ok{width:56px;height:56px;border-radius:50%;background:#e4f4ea;color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px}
+#confirmacao h3{font-size:24px;margin-bottom:8px}#confirmacao p{color:var(--muted);margin-bottom:20px}
+/* RALOS */
+.dark{background:var(--dark);color:#f2f0e8}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.split h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin-bottom:16px}
+.dark .split h2 mark{color:#fff}
+.split p{color:#b9b6a8;margin-bottom:14px}.split p b{color:#fff}
+.ralos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.ralo{background:#1f1d15;border:1px solid #333025;border-radius:12px;padding:14px 16px}
+.ralo b{display:block;font-size:14px;color:var(--gold);margin-bottom:4px}.ralo span{font-size:13px;color:#b9b6a8;line-height:1.5;display:block}
+.ledger{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px;font-size:13px;color:var(--muted)}
+.lhead b{font-family:'Playfair Display',serif;font-size:30px;color:var(--ink)}
+.lrow{display:grid;grid-template-columns:76px 1fr 22px;gap:12px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.ltrack{height:10px;border-radius:100px;background:#ebe7dc;overflow:hidden}
+.lfill{height:100%;width:0;border-radius:100px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.lfoot{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;font-weight:700;text-align:center}
+/* CARDS / NOITES */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border-radius:16px;padding:26px 24px;border:1px solid var(--line)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.card h3{font-size:19px;line-height:1.25;margin-bottom:8px}.card p{color:var(--muted);font-size:14.5px}
+.n .d{font-weight:800;font-size:13px;color:var(--gold-d);margin-bottom:8px}
+.n.fin{background:var(--dark);border-color:var(--dark);color:#fff}.n.fin p{color:#b9b6a8}.n.fin .d{color:var(--gold)}
+/* PARA QUEM */
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tcol{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px}
+.tcol h3{font-size:20px;margin-bottom:14px}.tcol ul{list-style:none}
+.tcol li{padding:10px 0 10px 28px;border-bottom:1px solid #eee9de;font-size:15px;position:relative}
+.tcol li:last-child{border:none}
+.yes li::before{content:'\2713';position:absolute;left:0;color:var(--green);font-weight:800}
+.no li::before{content:'\2715';position:absolute;left:0;color:#b5472f;font-weight:800}
+/* INSTRUTOR */
+.inst{display:grid;grid-template-columns:.7fr 1.3fr;gap:46px;align-items:center}
+.inst-photo{aspect-ratio:3/4;border-radius:20px;border:4px solid var(--gold);background:#ddd url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR246XtvYBbEuNHT4strolcW3Tc7_d1D_DDnerPLnzNzkhV85BFdYyPzGD-U7AK4NIZjH0T3HNArbUvo6875HW7FbM5HfY1fuvdv44S0u7Xm-QvpJCk001HsW2gXgTYfKDbyLgw1AArrX-5xFHZOmBlJqhcP1eJiJ1woaqHfa9vyg8mVQXNyrBlwCTyug/s320/1001576321.png') center top/cover}
+.inst h2{font-size:clamp(24px,3vw,36px);line-height:1.18;margin-bottom:16px}
+.inst p{color:var(--muted);margin-bottom:14px}
+.quote{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--ink)!important;border-left:4px solid var(--gold);padding-left:16px;margin-top:20px}
+/* FAQ */
+.faq{max-width:740px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:19px 0;display:flex;justify-content:space-between;gap:16px;color:var(--ink);font:700 16px 'Sora',sans-serif}
+.faq-q .ic{color:var(--gold-d);font-size:22px;transition:transform .3s}.faq-item.open .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{color:var(--muted);padding:0 0 18px;font-size:15px}
+.foot{background:var(--dark);color:#b9b6a8;padding:40px 0;text-align:center;font-size:13px}
+.foot .brand{font-family:'Playfair Display',serif;font-size:21px;color:var(--gold);margin-bottom:8px}
+.foot .legal{font-size:11px;opacity:.7;max-width:80ch;margin:12px auto 0;line-height:1.7}
+@media(max-width:900px){.hero .container,.split,.inst,.cards,.tcols{grid-template-columns:1fr}section{padding:56px 0}.hero{padding-top:26px}.cd div{width:64px}.ralos{grid-template-columns:1fr}.inst-photo{max-width:260px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.apt{margin:14px 0 18px;text-align:left}.apt span{display:block;font-size:13px;font-weight:700;margin-bottom:8px}.apt button{margin:0 6px 6px 0;padding:9px 14px;border-radius:99px;border:1px solid #cfcabd;background:#fff;color:#141412;font:600 13.5px Sora,sans-serif;cursor:pointer}.apt button.sel{border-color:#1f8a48;background:#e4f4ea}.cont{display:block;margin-top:12px;font-size:12.5px;text-align:center;color:#66665e}
+</style>
+</head>
+<body>
+<div id="imersao">
+
+<div class="hero">
+<div class="container">
+<div>
+<span class="tag"><i></i>IMERSÃO AO VIVO E GRATUITA · 3 NOITES</span>
+<h1><mark>Seu salário</mark> não tem um problema de tamanho. Tem um problema de direção.</h1>
+<p class="lead">Em 3 noites ao vivo, aprenda o <b>Sistema das 6 Caixinhas</b> e organize o dinheiro que já entra na sua conta hoje. Sem planilha complicada, sem fórmula mágica.</p>
+<ul class="checks">
+<li><span>✓</span>Descubra para onde seu dinheiro escorre</li>
+<li><span>✓</span>Divida sua renda em 6 destinos com função</li>
+<li><span>✓</span>Comece o ano com um plano, não com culpa</li>
+</ul>
+<div class="au"><div class="ph" role="img" aria-label="Gilberto Silva"></div><div><b>Gilberto Silva</b><small>Criador do Código da Prosperidade</small></div></div>
+</div>
+
+<div class="signup" id="inscricao">
+<div class="cd-top"><small>A imersão começa em</small><p><i>Segunda-feira</i>, 4 de janeiro, às 19h</p>
+<div class="cd"><div><b id="cd">00</b><span>dias</span></div><div><b id="ch">00</b><span>horas</span></div><div><b id="cm">00</b><span>min</span></div><div><b id="cs">00</b><span>seg</span></div></div></div>
+<div class="nights"><div>Noite 1<b>Seg 4</b>19h</div><div>Noite 2<b>Ter 5</b>19h</div><div>Noite 3<b>Qua 6</b>19h</div></div>
+<div id="form-campos" class="form-wrap">
+<h3>Garanta sua vaga gratuita</h3>
+<form id="leadForm">
+<div class="field"><label for="nome">Seu primeiro nome</label><input id="nome" type="text" placeholder="Digite seu nome" required></div>
+<div class="field"><label for="whatsapp">Seu WhatsApp (com DDD)</label><input id="whatsapp" type="tel" placeholder="(DDD) 9 9999-9999" required></div>
+<button class="btn" type="submit">QUERO MINHA VAGA GRATUITA →</button>
+</form>
+<div class="warn">O link chega no WhatsApp. Sem replay: quem faltar, perde.</div>
+<div class="micro">🛡 Seus dados servem só para confirmar a vaga e enviar os avisos.</div>
+</div>
+<div id="confirmacao">
+<div class="ok">&#10003;</div>
+<h3>Falta s&oacute; 1 passo para garantir sua vaga</h3>
+<p>O link do Google Meet das 3 noites ser&aacute; enviado <b>no grupo oficial do WhatsApp</b>. Sua vaga s&oacute; fica garantida quando voc&ecirc; entra no grupo.</p>
+<div class="apt"><span>Qual &eacute; o seu maior aperto hoje? (opcional)</span><button type="button" data-v="dividas">D&iacute;vidas</button><button type="button" data-v="nao-sobra">N&atilde;o sobra no fim do m&ecirc;s</button><button type="button" data-v="sem-reserva">Sem reserva</button><button type="button" data-v="sem-rumo">N&atilde;o sei para onde vai</button></div>
+<a class="btn" style="background:#25D366;color:#03190b" href="https://chat.whatsapp.com/KoGiQPCJ9kKInWdRYa1fXH" id="btnZap">Entrar no grupo do WhatsApp</a>
+<small id="contagem" class="cont"></small>
+
+</div>
+</div>
+</div>
+</div>
+
+<section class="dark">
+<div class="container split">
+<div>
+<h2>O dinheiro não desaparece. Ele <mark style="background:none;color:var(--gold)">escorre</mark> por onde você não olha.</h2>
+<p>Você recebe, paga as contas, resolve um imprevisto e o mês fecha sem sobrar nada. Raramente o problema é quanto você ganha: é que cada real entra sem um destino definido.</p>
+<p><b>Um cafezinho de R$ 10 por dia útil vira R$ 2.640 por ano.</b> Esse mapa você faz na primeira noite.</p>
+<div class="ralos">
+<div class="ralo"><b>Assinaturas esquecidas</b><span>O streaming que você não assiste mais e o app que renovou sozinho.</span></div>
+<div class="ralo"><b>Juros por atraso</b><span>"Só 5 reais" que, no ano, viram bola de neve.</span></div>
+<div class="ralo"><b>Compras de promoção</b><span>Se você não precisava, o desconto foi de 0%.</span></div>
+<div class="ralo"><b>Taxas de entrega</b><span>R$ 7 ou R$ 10 de frete, várias vezes por semana.</span></div>
+</div>
+</div>
+<div class="ledger" id="ledger">
+<div class="lhead"><span>Para onde vai cada real que você ganha</span><b>R$ 3.000</b></div>
+<div class="lrow"><span>Destino 1</span><div class="ltrack"><div class="lfill" data-w="55" style="background:#141412"></div></div><span>🔒</span></div>
+<div class="lrow"><span>Destino 2</span><div class="ltrack"><div class="lfill" data-w="10" style="background:#1f8a48"></div></div><span>🔒</span></div>
+<div class="lrow"><span>Destino 3</span><div class="ltrack"><div class="lfill" data-w="10" style="background:#E2B23C"></div></div><span>🔒</span></div>
+<div class="lrow"><span>Destino 4</span><div class="ltrack"><div class="lfill" data-w="10" style="background:#8a6208"></div></div><span>🔒</span></div>
+<div class="lrow"><span>Destino 5</span><div class="ltrack"><div class="lfill" data-w="10" style="background:#e0702a"></div></div><span>🔒</span></div>
+<div class="lrow"><span>Destino 6</span><div class="ltrack"><div class="lfill" data-w="5" style="background:#96998c"></div></div><span>🔒</span></div>
+<div class="lfoot">100% do seu dinheiro, 0% sem rumo. Revelado ao vivo na imersão.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="head"><h2>O que você vai <mark>aprender</mark></h2></div>
+<div class="cards">
+<div class="card"><div class="ic">🔍</div><h3>Os ralos invisíveis</h3><p>Descubra as assinaturas, os juros e os gastos por impulso que drenam sua renda sem você perceber.</p></div>
+<div class="card"><div class="ic">🗂️</div><h3>Para onde vai cada real</h3><p>Divida sua renda em 6 destinos com função estratégica e pare de gastar no improviso.</p></div>
+<div class="card"><div class="ic">⛓️</div><h3>Dívidas sob controle</h3><p>A estratégia da bola de neve para quitar uma dívida de cada vez, com progresso visível.</p></div>
+<div class="card"><div class="ic">🛟</div><h3>Reserva de emergência</h3><p>Quanto guardar para que um imprevisto deixe de virar crise.</p></div>
+<div class="card"><div class="ic">📊</div><h3>Seu Índice de Pressão Financeira</h3><p>Um número simples que mostra o quanto suas contas pesam na sua renda.</p></div>
+<div class="card"><div class="ic">🌱</div><h3>Liberdade financeira</h3><p>Como fazer o pouco virar muito com constância, mesmo começando pequeno.</p></div>
+</div>
+<div class="cta2"><a class="btn" href="#inscricao">QUERO APRENDER ISSO →</a></div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="container">
+<div class="head"><h2>O que acontece em <mark>cada noite</mark></h2></div>
+<div class="cards">
+<div class="card n"><div class="d">Segunda, 4 de janeiro · 19h</div><h3>A quebra do piloto automático</h3><p>O mapa real da armadilha financeira: como dívida e falta de reserva pesam no bolso, no sono e dentro de casa. Sem oferta nesta noite, só a consciência de que trabalhar mais, sem método, mantém você no mesmo lugar.</p></div>
+<div class="card n"><div class="d">Terça, 5 de janeiro · 19h</div><h3>Organização e defesa</h3><p>Como dominar os primeiros dias do mês e estancar os gastos invisíveis. Você sai com um checklist prático para começar a organizar o caos no mesmo dia.</p></div>
+<div class="card n fin"><div class="d">Quarta, 6 de janeiro · 19h</div><h3>A rota da liberdade e o próximo nível</h3><p>Como fazer o dinheiro sobrar e o que os poucos que conseguem investir fazem de diferente. No Grand Finale, abrimos as vagas para quem quer acelerar com acompanhamento direto.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="container">
+<div class="head"><h2>Para quem é <mark>esta imersão</mark></h2></div>
+<div class="tcols">
+<div class="tcol yes"><h3>É para você que…</h3><ul>
+<li>Ganha o suficiente, mas não sobra no fim do mês</li>
+<li>Deixa a viagem, o carro ou a reforma para o "próximo mês que sobrar"</li>
+<li>Trabalha mais e sente que continua no mesmo lugar</li>
+<li>Quer um método simples, sem planilha complicada</li>
+<li>Sente culpa até no lazer e quer gastar com tranquilidade</li>
+</ul></div>
+<div class="tcol no"><h3>Não é para você que…</h3><ul>
+<li>Busca fórmulas mágicas ou enriquecimento rápido</li>
+<li>Não quer olhar para os próprios números</li>
+<li>Quer só teoria, sem colocar em prática</li>
+<li>Espera resultado sem mudar hábitos de consumo</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="dark">
+<div class="container inst">
+<div><div class="inst-photo" role="img" aria-label="Gilberto Silva"></div></div>
+<div>
+<h2 style="color:#fff">Quem vai te guiar: Gilberto Silva, criador do método O Código da Prosperidade.</h2>
+<p>Ele sistematizou o Sistema das 6 Caixinhas a partir da própria experiência de reorganizar a vida financeira do zero: sem fórmula mágica, com disciplina e repetição.</p>
+<p>O método virou e-book, planilha e aplicativo, e agora ganha uma imersão ao vivo para você aplicar passo a passo.</p>
+<p class="quote" style="color:#fff!important">"Prosperidade não é sorte. É processo, e processo se aprende."</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="head"><h2>Perguntas <mark>frequentes</mark></h2></div>
+<div class="faq">
+<div class="faq-item"><button class="faq-q">Quando será a imersão?<span class="ic">+</span></button><div class="faq-a"><p>Em 3 noites seguidas, ao vivo: segunda 4, terça 5 e quarta 6 de janeiro, sempre às 19h (horário de Brasília).</p></div></div>
+<div class="faq-item"><button class="faq-q">Onde acontece?<span class="ic">+</span></button><div class="faq-a"><p>100% online, pelo Google Meet. O link chega no grupo do WhatsApp.</p></div></div>
+<div class="faq-item"><button class="faq-q">Tem algum custo?<span class="ic">+</span></button><div class="faq-a"><p>Não. A imersão é gratuita. As vagas são limitadas pela capacidade da sala.</p></div></div>
+<div class="faq-item"><button class="faq-q">Preciso entender de finanças?<span class="ic">+</span></button><div class="faq-a"><p>Não. Organização financeira se aprende passo a passo, e o método foi feito para quem quer começar do zero.</p></div></div>
+<div class="faq-item"><button class="faq-q">Vai ter replay?<span class="ic">+</span></button><div class="faq-a"><p>Não. As aulas são ao vivo, então reserve as 3 noites na agenda.</p></div></div>
+</div>
+<div class="cta2"><a class="btn" href="#inscricao">GARANTIR MINHA VAGA GRATUITA →</a></div>
+</div>
+</section>
+
+<div class="foot"><div class="container">
+<div class="brand">Gilberto Silva</div>
+<p>O Código da Prosperidade · © 2027 · Todos os direitos reservados</p>
+<p class="legal">Este evento não garante enriquecimento rápido: entrega o método para organização financeira real. Resultados variam conforme a dedicação de cada pessoa.</p>
+</div></div>
+
+</div>
+<script>
+/* DATA DA 1a NOITE: edite aqui (ano-mes-dia T hora -03:00) */
+var INICIO=new Date("2027-01-04T19:00:00-03:00");
+function p(n){return String(n).padStart(2,"0")}
+function tick(){var s=Math.floor(Math.max(0,INICIO-new Date())/1e3);
+document.getElementById("cd").textContent=p(Math.floor(s/86400));
+document.getElementById("ch").textContent=p(Math.floor(s%86400/3600));
+document.getElementById("cm").textContent=p(Math.floor(s%3600/60));
+document.getElementById("cs").textContent=p(s%60)}
+tick();setInterval(tick,1000);
+var lg=document.getElementById('ledger');
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){setTimeout(function(){lg.querySelectorAll('.lfill').forEach(function(f){f.style.width=f.dataset.w+'%'})},250);o.disconnect()}},{threshold:.3}).observe(lg);
+document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){var i=q.parentElement,a=i.querySelector('.faq-a'),o=i.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(x){x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null});if(!o){i.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}})});
+/* INSCRICAO: mesmo Apps Script da pagina anterior */
+var ENDPOINT='https://script.google.com/macros/s/AKfycbyxENnyEcECYqusj1KggjOHI3OM8XqoGOhaFiU3zgOb9uhVipL-trLiNOZ2cmHVzCkt/exec';
+var GRUPO_PADRAO='https://chat.whatsapp.com/KoGiQPCJ9kKInWdRYa1fXH';
+var leadId=null;
+function enviar(dados,ms){
+  if(ENDPOINT.indexOf('https://')!==0)return Promise.resolve(null);
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},ms);
+  return fetch(ENDPOINT,{method:'POST',body:JSON.stringify(dados),signal:c.signal})
+    .then(function(r){return r.json()}).catch(function(){return null}).then(function(r){clearTimeout(t);return r});
+}
+document.getElementById('leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var b=e.target.querySelector('button');b.disabled=true;b.textContent='Enviando\u2026';
+  enviar({acao:'inscrever',nome:document.getElementById('nome').value,whatsapp:document.getElementById('whatsapp').value},8000).then(function(r){
+    if(r&&r.id)leadId=r.id;
+    document.getElementById('form-campos').style.display='none';
+    document.getElementById('confirmacao').style.display='block';iniciarContagem();
+  });
+});
+var aperto='',jaFoi=false,tmr=null;
+function irGrupo(){
+  if(jaFoi)return;jaFoi=true;clearInterval(tmr);
+  document.getElementById('btnZap').textContent='Abrindo o grupo\u2026';
+  if(!leadId){location.href=GRUPO_PADRAO;return}
+  enviar({acao:'clique',id:leadId,aperto:aperto},5000).then(function(r){location.href=(r&&r.link)||GRUPO_PADRAO});
+}
+function iniciarContagem(){
+  var s=10,c=document.getElementById('contagem');
+  c.textContent='Abrindo o WhatsApp automaticamente em '+s+'s';
+  tmr=setInterval(function(){s--;if(s<=0){irGrupo();return}c.textContent='Abrindo o WhatsApp automaticamente em '+s+'s'},1000);
+}
+document.getElementById('btnZap').addEventListener('click',function(e){e.preventDefault();irGrupo()});
+document.querySelectorAll('.apt button').forEach(function(b){b.addEventListener('click',function(){aperto=b.getAttribute('data-v');document.querySelectorAll('.apt button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel')})});
+</script>
+</body>
+</html>
