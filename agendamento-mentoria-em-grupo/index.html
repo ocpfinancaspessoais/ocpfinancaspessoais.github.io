@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento de Mentoria | O Código da Prosperidade</title>
+
+    <script>
+        // Cole a URL do seu Google Apps Script entre as aspas abaixo:
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpyupu5mq5LFcdFEP9r6H8VtvDyBlV9qX29dPryhluXx5BKh9xqvFz7OZokEoeJfqOCg/exec";
+
+        // Coloque o seu número de WhatsApp com DDD (apenas números) abaixo:
+        const SEU_WHATSAPP = "5566981097995";
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Slab:wght@600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0B0F1A;
+            --bg-dark-2: #11182B;
+            --card-dark: #161E33;
+            --orange: #FF8800;
+            --orange-deep: #FF3D0A;
+            --text-light: #F4F4F4;
+            --text-muted: #A7AFC2;
+            --border-soft: #232B43;
+            
+            /* Cores do Novo Calendário Claro */
+            --cal-bg: #F7FAFC;
+            --cal-text-dark: #1A202C;
+            --cal-text-muted: #718096;
+            --cal-border: #E2E8F0;
+            --cal-available-bg: #EDF2F7;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Roboto', Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Roboto Slab', 'Roboto', Arial, sans-serif;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .layout-isolado {
+            background-color: var(--bg-dark) !important;
+            color: var(--text-light) !important;
+            min-height: 100vh !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+        }
+
+        /* ===== Cabeçalho ===== */
+        .top-header {
+            background: linear-gradient(180deg, #0E1426 0%, #0B0F1A 100%);
+            padding: 28px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .top-header h1 {
+            font-size: 26px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+        .top-header h1 span {
+            color: var(--orange);
+        }
+
+        main {
+            max-width: 760px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 48px 16px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 28px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+        }
+        @media (min-width: 640px) { .card { padding: 40px; } }
+
+        .card-title-wrap {
+            border-bottom: 1px solid var(--border-soft);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+        .card-title-wrap h2 {
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+        }
+        .card-title-wrap h2 .accent { color: var(--orange); }
+
+        /* ===== Bloco de status ===== */
+        .status-box {
+            background-color: rgba(255, 136, 0, 0.08);
+            border-left: 4px solid var(--orange);
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 32px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .status-icon {
+            background-color: var(--orange);
+            color: #11182B;
+            border-radius: 999px;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .status-icon svg { width: 20px; height: 20px; }
+        .status-eyebrow {
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--orange);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .status-box h3 {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+        .status-box p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 15px;
+            margin: 0;
+        }
+        .status-box mark {
+            background-color: rgba(255, 136, 0, 0.25);
+            color: var(--text-light);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* ===== Rótulos de seção ===== */
+        .section-label {
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-dark-2);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 4px;
+        }
+        .nav-pill button {
+            background: transparent;
+            border: 0;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        .nav-pill button:hover { color: var(--orange); background-color: rgba(255,136,0,0.1); }
+        .nav-pill button:disabled { opacity: 0.3; pointer-events: none; }
+        .nav-pill svg { width: 18px; height: 18px; }
+
+        #calendarMonthYear {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--orange);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        /* ===== CALENDÁRIO ===== */
+        .calendar-wrap {
+            border: 1px solid var(--cal-border);
+            border-radius: 16px;
+            padding: 8px;
+            background-color: var(--cal-bg);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 1px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--cal-text-muted);
+            padding: 8px 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 4px;
+            background-color: var(--cal-border);
+            padding: 4px;
+            border-radius: 12px;
+        }
+        .day-cell {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFFFFF;
+            color: var(--cal-text-dark);
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .day-cell.disabled {
+            background-color: var(--cal-border) !important;
+            color: #CBD5E0 !important;
+            cursor: not-allowed !important;
+            pointer-events: none !important;
+        }
+        .day-cell.active-slot {
+            background-color: var(--cal-available-bg) !important;
+            border: 1px solid var(--orange) !important;
+            color: var(--orange) !important;
+            cursor: pointer !important;
+        }
+        .day-cell.active-slot:hover {
+            background-color: var(--orange) !important;
+            color: #11182B !important;
+            transform: scale(1.04);
+        }
+
+        .day-cell.locked-slot {
+            background-color: #EDF2F7 !important;
+            border: 1px dashed #A0AEC0 !important;
+            color: #718096 !important;
+            cursor: pointer !important;
+        }
+        .day-cell.locked-slot:hover {
+            background-color: #E2E8F0 !important;
+            color: var(--cal-text-dark) !important;
+        }
+
+        .day-cell.sold-out-slot {
+            background-color: rgba(255, 61, 10, 0.12) !important;
+            border: 1px solid var(--orange-deep) !important;
+            color: #C53030 !important;
+            cursor: pointer !important;
+        }
+        .day-cell.sold-out-slot:hover {
+            background-color: rgba(255, 61, 10, 0.22) !important;
+            transform: scale(1.04);
+        }
+
+        .day-cell.selected {
+            background-color: var(--orange-deep) !important;
+            color: #FFFFFF !important;
+            border-color: var(--orange-deep) !important;
+        }
+
+        /* ===== Alerta ===== */
+        #monthSoldOutAlert {
+            background-color: rgba(255, 61, 10, 0.08);
+            border-left: 4px solid var(--orange-deep);
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-top: 24px;
+        }
+        #monthSoldOutAlert svg { width: 22px; height: 22px; color: var(--orange-deep); flex-shrink: 0; }
+        #monthSoldOutAlert p { margin: 0; color: #FF9D7A; font-size: 14px; font-weight: 600; }
+
+        /* ===== Horários ===== */
+        #sectionTime { margin-top: 32px; }
+        .time-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media (min-width: 640px) { .time-grid { grid-template-columns: 1fr 1fr; } }
+
+        .time-slot {
+            background-color: var(--bg-dark-2);
+            border: 2px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 16px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+        .time-slot:hover { border-color: var(--orange); background-color: rgba(255,136,0,0.06); }
+        .time-slot .slot-vagas {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .time-slot.disabled {
+            background-color: var(--bg-dark) !important;
+            color: #5C657F !important;
+            border-color: var(--border-soft) !important;
+            cursor: not-allowed !important;
+            pointer-events: none !important;
+            text-decoration: line-through;
+        }
+        .time-slot.selected-blue {
+            background-color: var(--orange-deep) !important;
+            border-color: var(--orange-deep) !important;
+            color: #FFFFFF !important;
+        }
+        .time-slot.selected-blue .slot-vagas { color: #FFE3D6; }
+
+        /* ===== Dados do cliente ===== */
+        #sectionData {
+            margin-top: 32px;
+            border-top: 1px solid var(--border-soft);
+            padding-top: 28px;
+        }
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        @media (min-width: 640px) { .field-grid { grid-template-columns: 1fr 1fr; } }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .field-input {
+            width: 100%;
+            background-color: var(--bg-dark-2);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .field-input::placeholder { color: #5C657F; }
+        .field-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 24px;
+            background: linear-gradient(90deg, var(--orange-deep), var(--orange));
+            color: #FFFFFF;
+            font-weight: 900;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 18px;
+            border: 0;
+            border-radius: 999px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px rgba(255, 61, 10, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 30px rgba(255, 61, 10, 0.4);
+        }
+        .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+        .hidden { display: none !important; }
+        .fade-enter {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-enter.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Rodapé ===== */
+        .rodape-blindado {
+            background-color: #0B0F1A !important;
+            color: var(--text-muted) !important;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            border-top: 1px solid var(--border-soft);
+            padding: 32px 16px !important;
+            text-align: center !important;
+            font-size: 12px !important;
+            margin-top: 48px;
+        }
+        .rodape-blindado .footer-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .rodape-blindado a {
+            color: #6E7790;
+            text-decoration: none;
+        }
+        .rodape-blindado a:hover { color: var(--orange); }
+        .rodape-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout-isolado">
+
+        <header class="top-header">
+            <h1><span>CÓDIGO</span> DA PROSPERIDADE</h1>
+        </header>
+
+        <main>
+            <div class="card">
+
+                <div class="card-title-wrap">
+                    <h2>Agendamento da <span class="accent">Mentoria em Grupo</span></h2>
+                </div>
+
+                <div class="status-box">
+                    <div class="status-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="status-eyebrow">Etapa Necessária</span>
+                        <h3>Pagamento Confirmado!</h3>
+                        <p>
+                            Sua vaga já está garantida no sistema! Agora, para finalizar, é <strong>importantíssimo confirmar o seu agendamento</strong>.
+                            Escolha logo abaixo a data para a sua <mark>1ª Sessão</mark>.
+                            O restante do mês ficará reservado de forma automática para você no mesmo dia e horário pelas próximas semanas.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="scheduleForm">
+
+                    <div>
+                        <div class="label-row">
+                            <span class="section-label" style="margin-bottom:0;">1. Selecione o Dia na Agenda</span>
+                            <div class="nav-pill">
+                                <button type="button" id="prevMonthBtn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                                </button>
+                                <span id="calendarMonthYear">Carregando...</span>
+                                <button type="button" id="nextMonthBtn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-wrap">
+                            <div class="calendar-weekdays">
+                                <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                            </div>
+                            <div class="calendar-grid" id="calendarDays"></div>
+                        </div>
+                    </div>
+
+                    <div id="monthSoldOutAlert" class="hidden">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <p>Atenção: Não há mais vagas para este mês! Por favor, utilize a seta acima para buscar o próximo mês disponível.</p>
+                    </div>
+
+                    <div id="sectionTime" class="hidden fade-enter">
+                        <span class="section-label">2. Selecione o Horário Disponível para <span id="labelSelectedDay" style="color: var(--orange-deep);"></span></span>
+                        <div class="time-grid">
+                            <button type="button" data-time="17:30" id="slot-17" class="time-slot">
+                                <span>17:00 às 18:30</span>
+                                <span class="slot-vagas">Carregando vagas...</span>
+                            </button>
+                            <button type="button" data-time="18:30" id="slot-18" class="time-slot">
+                                <span>18:30 às 20:00</span>
+                                <span class="slot-vagas">Carregando vagas...</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="sectionData" class="hidden fade-enter">
+                        <div class="field-grid">
+                            <div>
+                                <label class="field-label">Seu Nome Completo</label>
+                                <input type="text" id="clientName" required class="field-input" placeholder="Ex: José Maria">
+                            </div>
+                            <div>
+                                <label class="field-label">Seu número de WhatsApp</label>
+                                <input type="tel" id="clientPhone" required class="field-input" placeholder="Ex: (11) 99999-9999">
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 24px;">
+                            <label class="field-label">Seu E-mail (Para receber o link do Google Agenda/Meet)</label>
+                            <input type="email" id="clientEmail" required class="field-input" placeholder="Ex: seuemail@gmail.com">
+                        </div>
+
+                        <input type="hidden" id="selectedDay">
+                        <input type="hidden" id="selectedTime">
+
+                        <p style="color: var(--text-muted); font-size: 13px; line-height: 1.5; margin: 0;">
+    Você receberá o link da sala por e-mail (olhe também o spam) e o convite no Google Agenda. Confira se digitou o e-mail certo.
+</p>
+                        <button type="submit" id="submitBtn" class="submit-btn">
+                            Confirmar Meu Agendamento e Finalizar
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </main>
+
+        <footer class="rodape-blindado">
+            <div class="footer-inner">
+                <p style="font-weight:600; color:#C7CCDA;">O Código da Prosperidade © 2026. Todos os direitos reservados.</p>
+                <div class="rodape-links">
+                    <a href="/p/termos-de-uso.html">Termos de Uso</a>
+                    <span>•</span>
+                    <a href="https://www.6cxocodigodaprosperidade.com.br/p/politicas-de-privacidade.html">Políticas de Privacidade</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const monthsText = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        let currentViewMonth, currentViewYear;
+
+        function initCalendarDates() {
+            const now = new Date();
+            currentViewMonth = now.getMonth(); 
+            currentViewYear = now.getFullYear();
+
+            setupNavigationButtons();
+            buildCalendarMatriz();
+        }
+
+        function setupNavigationButtons() {
+            document.getElementById('prevMonthBtn').addEventListener('click', () => {
+                currentViewMonth--;
+                if (currentViewMonth < 0) {
+                    currentViewMonth = 11;
+                    currentViewYear--;
+                }
+                resetSelections();
+                buildCalendarMatriz();
+            });
+
+            document.getElementById('nextMonthBtn').addEventListener('click', () => {
+                currentViewMonth++;
+                if (currentViewMonth > 11) {
+                    currentViewMonth = 0;
+                    currentViewYear++;
+                }
+                resetSelections();
+                buildCalendarMatriz();
+            });
+        }
+
+        function resetSelections() {
+            document.getElementById('sectionTime').classList.add('hidden');
+            document.getElementById('sectionTime').classList.remove('fade-in');
+            document.getElementById('sectionData').classList.add('hidden');
+            document.getElementById('sectionData').classList.remove('fade-in');
+            document.getElementById('monthSoldOutAlert').classList.add('hidden');
+            document.getElementById('selectedDay').value = "";
+            document.getElementById('selectedTime').value = "";
+        }
+
+        function buildCalendarMatriz() {
+            const grid = document.getElementById('calendarDays');
+            grid.innerHTML = ""; 
+
+            document.getElementById('prevMonthBtn').disabled = false;
+            document.getElementById('nextMonthBtn').disabled = false;
+
+            document.getElementById('calendarMonthYear').innerText = `${monthsText[currentViewMonth]} ${currentViewYear}`;
+
+            const firstDayOfMonth = new Date(currentViewYear, currentViewMonth, 1);
+            const startDayOfWeek = firstDayOfMonth.getDay(); 
+            const totalDays = new Date(currentViewYear, currentViewMonth + 1, 0).getDate(); 
+
+            // Espaços em branco no início do calendário
+            for (let i = 0; i < startDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'day-cell disabled';
+                grid.appendChild(emptyCell);
+            }
+
+            // Variáveis para encontrar a PRIMEIRA Segunda (1), Terça (2) e Quarta (3) do mês
+            let primeiraSegunda = null;
+            let primeiraTerca = null;
+            let primeiraQuarta = null;
+
+            for (let day = 1; day <= totalDays; day++) {
+                let checkDate = new Date(currentViewYear, currentViewMonth, day);
+                let dayOfWeek = checkDate.getDay(); // 0 = Dom, 1 = Seg, 2 = Ter, 3 = Qua, 4 = Qui, 5 = Sex, 6 = Sáb
+                
+                if (dayOfWeek === 1 && !primeiraSegunda) {
+                    primeiraSegunda = day;
+                }
+                if (dayOfWeek === 2 && !primeiraTerca) {
+                    primeiraTerca = day;
+                }
+                if (dayOfWeek === 3 && !primeiraQuarta) {
+                    primeiraQuarta = day;
+                }
+            }
+
+            const hoje = new Date();
+            hoje.setHours(0,0,0,0);
+            const anoAtual = hoje.getFullYear();
+            const mesAtual = hoje.getMonth();
+
+            for (let day = 1; day <= totalDays; day++) {
+                const cell = document.createElement('div');
+                const dayStr = String(day).padStart(2, '0');
+                const monthStr = String(currentViewMonth + 1).padStart(2, '0');
+                const fullIsoDate = `${currentViewYear}-${monthStr}-${dayStr}`;
+
+                cell.innerText = day;
+
+                // Verifica se o dia atual é a primeira segunda, terça ou quarta-feira do mês
+                if (day === primeiraSegunda || day === primeiraTerca || day === primeiraQuarta) {
+                    const dataVerificacao = new Date(currentViewYear, currentViewMonth, day);
+                    dataVerificacao.setHours(0,0,0,0);
+
+                    const diferencaMeses = (currentViewYear - anoAtual) * 12 + (currentViewMonth - mesAtual);
+
+                    if (dataVerificacao <= hoje) {
+                        cell.className = 'day-cell sold-out-slot';
+                        cell.addEventListener('click', () => {
+                            alert('Esta turma já iniciou e as vagas estão completamente preenchidas. Por favor, escolha uma data futura disponível!');
+                        });
+                    }
+                    else if (diferencaMeses < 0 || diferencaMeses > 2) {
+                        cell.className = 'day-cell locked-slot';
+                        cell.addEventListener('click', () => {
+                            alert('A agenda para este mês ainda não está aberta. Por favor, aguarde o período de liberação!');
+                        });
+                    } 
+                    else {
+                        cell.className = `day-cell active-slot day-click-${fullIsoDate}`;
+                        cell.dataset.date = fullIsoDate;
+                        cell.dataset.label = `${dayStr}/${monthStr}`;
+                        
+                        cell.addEventListener('click', () => {
+                            document.querySelectorAll('.day-cell.active-slot, .day-cell.locked-slot, .day-cell.sold-out-slot').forEach(c => c.classList.remove('selected'));
+                            cell.classList.add('selected');
+                            document.getElementById('selectedDay').value = fullIsoDate;
+                            document.getElementById('labelSelectedDay').innerText = cell.dataset.label;
+                            
+                            document.getElementById('monthSoldOutAlert').classList.add('hidden');
+                            
+                            const timeSec = document.getElementById('sectionTime');
+                            timeSec.classList.remove('hidden');
+                            setTimeout(() => { timeSec.classList.add('fade-in'); }, 50);
+                            
+                            checkAvailability(fullIsoDate);
+                        });
+                    }
+                } else {
+                    cell.className = 'day-cell disabled';
+                }
+                grid.appendChild(cell);
+            }
+            setupTimeSlots();
+        }
+
+        function setupTimeSlots() {
+            const slots = document.querySelectorAll('.time-slot');
+            slots.forEach(slot => {
+                slot.addEventListener('click', () => {
+                    if(slot.classList.contains('disabled')) return;
+                    
+                    slots.forEach(s => s.classList.remove('selected-blue'));
+                    slot.classList.add('selected-blue');
+                    
+                    document.getElementById('selectedTime').value = slot.dataset.time;
+
+                    const dataSec = document.getElementById('sectionData');
+                    dataSec.classList.remove('hidden');
+                    setTimeout(() => { dataSec.classList.add('fade-in'); }, 50);
+                });
+            });
+        }
+
+        function checkAvailability(chosenDay) {
+            if(!SCRIPT_URL) return;
+            
+            document.querySelectorAll('.time-slot').forEach(s => {
+                s.classList.remove('disabled', 'selected-blue');
+                const textVagas = s.querySelector('.slot-vagas');
+                if(textVagas) textVagas.innerText = "Buscando vagas...";
+            });
+
+            fetch(`${SCRIPT_URL}?date=${chosenDay}`)
+                .then(res => res.json())
+                .then(occupiedSlots => {
+                    let totalDisponivelNoMes = 0;
+                    const horariosParaValidar = ["17:30", "18:30"];
+
+                    horariosParaValidar.forEach(horario => {
+                        const slotBtn = document.querySelector(`.time-slot[data-time="${horario}"]`);
+                        if(slotBtn) {
+                            const agendados = occupiedSlots.filter(t => t === horario).length;
+                            const vagasRestantes = 15 - agendados;
+                            const textVagas = slotBtn.querySelector('.slot-vagas');
+                            
+                            if (vagasRestantes <= 0) {
+                                slotBtn.classList.add('disabled');
+                                if(textVagas) textVagas.innerText = "Horário Esgotado";
+                            } else {
+                                totalDisponivelNoMes += vagasRestantes;
+                                if(textVagas) textVagas.innerText = `${vagasRestantes} vagas restantes`;
+                            }
+                        }
+                    });
+
+                    if(totalDisponivelNoMes === 0) {
+                        document.getElementById('sectionTime').classList.add('hidden');
+                        document.getElementById('monthSoldOutAlert').classList.remove('hidden');
+                    }
+                }).catch(err => {
+                    console.log("Erro ao processar resposta das vagas.");
+                    document.querySelectorAll('.slot-vagas').forEach(el => el.innerText = "15 vagas restantes");
+                });
+        }
+
+        document.getElementById('scheduleForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const day = document.getElementById('selectedDay').value;
+            const time = document.getElementById('selectedTime').value;
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const email = document.getElementById('clientEmail').value;
+            const btn = document.getElementById('submitBtn');
+
+            btn.disabled = true;
+            btn.innerText = "Registrando na Agenda...";
+
+            const formData = new FormData();
+            formData.append('date', day);
+            formData.append('time', time);
+            formData.append('name', name);
+            formData.append('phone', phone);
+            formData.append('email', email);
+
+            const parts = day.split('-');
+            const formattedDate = `${parts[2]}/${parts[1]}`;
+            let displayTime = time === "18:30" ? "18:30" : "17:30";
+            const message = encodeURIComponent(`Olá Gilberto! Acabei de garantir minha vaga e agendei a minha Mentoria em Grupo do Código da Prosperidade para o dia ${formattedDate} às ${displayTime}. Meu nome é ${name}.`);
+            const whatsappUrl = `https://wa.me/${SEU_WHATSAPP}?text=${message}`;
+
+            fetch(SCRIPT_URL, { method: 'POST', body: formData })
+                .then(() => {
+                    window.location.href = whatsappUrl;
+                })
+                .catch(() => {
+                    console.warn("Falha de comunicação com a Planilha, mas redirecionando o cliente para não perder o contato.");
+                    window.location.href = whatsappUrl;
+                });
+        });
+
+        window.onload = initCalendarDates;
+    </script>
+</body>
+</html>
